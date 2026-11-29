@@ -10,6 +10,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Code runner smoke test (every language)
+        run: |
+          node -e "
+          const r=require('./runner.js');console.log(JSON.stringify(r.info()));
+          const P={python:'print(int(input())*2)',javascript:'const n=+require(\"fs\").readFileSync(0,\"utf8\");console.log(n*2)',c:'#include <stdio.h>\nint main(){int n;scanf(\"%d\",&n);printf(\"%d\\\\n\",n*2);}',cpp:'#include <iostream>\nint main(){int n;std::cin>>n;std::cout<<n*2<<std::endl;}',java:'import java.util.*;public class Main{public static void main(String[] a){System.out.println(new Scanner(System.in).nextInt()*2);}}'};
+          (async()=>{for(const [l,c] of Object.entries(P)){const x=await r.run({lang:l,code:c,tests:[{input:'21\n',output:'42'}],timeLimit:5});console.log(l,JSON.stringify(x).slice(0,600));}})();"
       - name: Security and behaviour tests
         run: |
           DEMO_MODE=1 COOKIE_SECURE=1 DATA_DIR=/tmp/pxt PORT=8099 node --no-warnings server.js > /tmp/a.log 2>&1 &
