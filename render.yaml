@@ -1,0 +1,28 @@
+# One-click deploy on Render: https://render.com/deploy?repo=https://github.com/YashInfoTech13/AI-Proctoring-
+# A persistent disk keeps the database and secret key (needs a paid instance type).
+services:
+  - type: web
+    name: proctorx
+    runtime: docker
+    dockerfilePath: ./Dockerfile.allinone
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: proctorx-data
+      mountPath: /data
+      sizeGB: 2
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: ORG_NAME
+        value: ProctorX
+      - key: SUPER_ADMIN_USERNAME
+        value: owner
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_MODE
+        value: "0"

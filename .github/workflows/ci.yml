@@ -1,0 +1,25 @@
+name: Tests
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Security and behaviour tests
+        run: |
+          DEMO_MODE=1 COOKIE_SECURE=1 DATA_DIR=/tmp/pxt PORT=8099 node --no-warnings server.js > /tmp/a.log 2>&1 &
+          sleep 4
+          BASE=http://localhost:8099 node test/api-test.mjs
+      - name: Multi-college and question-bank tests
+        run: |
+          DEMO_MODE=1 COOKIE_SECURE=1 DATA_DIR=/tmp/pxc PORT=8098 node --no-warnings server.js > /tmp/c.log 2>&1 &
+          sleep 4
+          BASE=http://localhost:8098 node test/college-test.mjs
+      - name: Server log on failure
+        if: failure()
+        run: tail -50 /tmp/a.log /tmp/c.log

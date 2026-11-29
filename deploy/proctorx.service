@@ -1,0 +1,23 @@
+# systemd unit for running without Docker:  sudo cp deploy/proctorx.service /etc/systemd/system/ && sudo systemctl enable --now proctorx
+[Unit]
+Description=ProctorX exam server
+After=network.target
+
+[Service]
+Type=simple
+User=proctorx
+WorkingDirectory=/opt/proctorx
+EnvironmentFile=/opt/proctorx/.env
+Environment=TRUST_PROXY=1 COOKIE_SECURE=1 DATA_DIR=/var/lib/proctorx
+ExecStart=/usr/bin/node --no-warnings server.js
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/proctorx
+StateDirectory=proctorx
+StateDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target

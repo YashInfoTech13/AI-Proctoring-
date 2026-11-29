@@ -1,0 +1,10 @@
+# ProctorX code runner — runs student programs. Deliberately separate from the exam server.
+FROM node:22-alpine
+RUN apk add --no-cache python3 build-base openjdk17-jdk util-linux \
+ && mkdir -p /tmp/pxrun && chown node:node /tmp/pxrun
+ENV RUNNER_PORT=8090 RUNNER_TMP=/tmp/pxrun
+WORKDIR /app
+COPY --chown=root:root runner.js ./
+USER node
+EXPOSE 8090
+CMD ["node", "runner.js", "--serve"]

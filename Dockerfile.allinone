@@ -1,0 +1,17 @@
+# Single-container ProctorX for platforms that run one service (Render, Railway, Fly.io…).
+# The code runner is embedded in the app process; it still applies per-program limits (prlimit, timeouts,
+# output caps, and network isolation where the host allows unprivileged namespaces).
+# For the strongest isolation use docker-compose.yml, which runs student code in its own locked container.
+FROM node:22-alpine
+RUN apk add --no-cache python3 build-base openjdk17-jdk util-linux && mkdir -p /data /tmp/pxrun && chown node:node /data /tmp/pxrun
+ENV NODE_ENV=production PORT=8080 DATA_DIR=/data RUNNER_TMP=/tmp/pxrun
+WORKDIR /app
+COPY --chown=root:root server.js runner.js package.json ./
+COPY --chown=root:root lib ./lib
+COPY --chown=root:root public ./public
+COPY --chown=root:root scripts ./scripts
+USER node
+VOLUME ["/data"]
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD wget -qO- http://127.0.0.1:8080/healthz || exit 1
+CMD ["node", "--no-warnings", "server.js"]
