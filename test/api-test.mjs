@@ -214,7 +214,7 @@ await s10.req('POST', `/api/attempts/${mid}/answer`, { qid: numQ.id, value: '15'
 await s10.req('POST', `/api/attempts/${mid}/answer`, { qid: fillQ.id, value: 'unique' });
 await s10.req('POST', `/api/attempts/${mid}/answer`, { qid: shortQ.id, value: 'An index is a structure such as a B-tree that helps the database quickly find rows without scanning the entire table. It makes lookups and search queries faster, but needs extra storage and makes writes slower.' });
 await s10.req('POST', `/api/attempts/${mid}/answer`, { qid: pyQ.id, value: 'n=int(input())\nv=list(map(int,input().split()))\nprint(sum(v))\nprint(max(v))' });
-await s10.req('POST', `/api/attempts/${mid}/answer`, { qid: cQ.id, value: '#include <stdio.h>\nint main(){int n;scanf("%d",&n);int f=1;for(int i=2;i<=n;i++)f*=i;printf("%d\\n",f);}' });
+await s10.req('POST', `/api/attempts/${mid}/answer`, { qid: cQ.id, value: '#include <stdio.h>\nint main(){int n;scanf("%d",&n);if(n>15){printf("0\\n");return 0;}long long f=1;for(int i=2;i<=n;i++)f*=i;printf("%lld\\n",f);}' });
 ok((await s10.req('POST', `/api/attempts/${mid}/answer`, { qid: msqQ.id, value: [99] })).s === 400, 'invalid multiple-select options are refused');
 const sub = await s10.req('POST', `/api/attempts/${mid}/submit`, {});
 ok(sub.j.pending === true && /program/i.test(sub.j.pendingWhy || ''), 'after submitting, marks wait while programs are compiled and tested');
@@ -227,7 +227,7 @@ ok(qm[fillQ.id] === 0, 'fill in the blank: a wrong word earns zero');
 ok(det.match[shortQ.id] >= 80 && qm[shortQ.id] === 4, `written answer: ${det.match[shortQ.id]}% match with the model answer (≥ 80%) earns full marks`);
 ok(det.codeRes[pyQ.id].passed === det.codeRes[pyQ.id].total && qm[pyQ.id] === 6, `Python program passes all ${det.codeRes[pyQ.id].total} tests including hidden → full marks`);
 const cr = det.codeRes[cQ.id];
-ok(cr.passed === 3 && cr.total === 4 && qm[cQ.id] === 5.5, `C program using int overflows on 20! → ${cr.passed}/${cr.total} tests (75%, just below the 80% bar) → proportional 5.5 of 6 marks`);
+ok(cr.passed === 3 && cr.total === 4 && qm[cQ.id] === 5.5, `C program that gets n > 15 wrong (hidden test 20!) → ${cr.passed}/${cr.total} tests (75%, just below the 80% bar) → proportional 5.5 of 6 marks`);
 const sres = (await s10.req('GET', '/api/data')).j.attempts.find(x => x.id === mid);
 ok(sres.pending !== true && sres.score === det.score, `student now sees the final score (${sres.score}/${sres.max})`);
 

@@ -22,4 +22,4 @@ jobs:
           BASE=http://localhost:8098 node test/college-test.mjs
       - name: Server log on failure
         if: failure()
-        run: tail -50 /tmp/a.log /tmp/c.log
+        run: tail -n 50 /tmp/a.log /tmp/c.log || true
