@@ -27,7 +27,7 @@ p{margin:.4em 0}a{color:inherit}
 .eyebrow{font:600 13px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:inline-flex;gap:10px;align-items:center}
 .eyebrow::before{content:"";width:26px;height:2px;background:currentColor}
 .mut{color:var(--mut)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ice);font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ice);font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
 .btn:hover{transform:translateY(-2px);border-color:var(--ice)}
 .btn.pri{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 10px 30px -10px rgba(255,46,126,.7)}
 .btn.amb{background:var(--amber);border-color:var(--amber);color:var(--ink)}
@@ -44,11 +44,11 @@ nav.top .wrap{display:flex;align-items:center;gap:22px;min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px "Space Grotesk",sans-serif}
 .logo small{font:500 11.5px Inter,sans-serif;color:var(--mut);display:block;letter-spacing:.02em}
 .links{display:flex;gap:4px;margin-left:auto}
-.links a{text-decoration:none;padding:8px 12px;border-radius:9px;font-weight:500;font-size:15px;color:var(--mut)}
+.links a{text-decoration:none;white-space:nowrap;padding:8px 10px;border-radius:9px;font-weight:500;font-size:15px;color:var(--mut)}
 .links a:hover{color:var(--ice);background:var(--card)}
 nav.top .btn{min-height:42px;padding:0 16px;font-size:15px}
 .burger{display:none;background:none;border:0;color:var(--ice);margin-left:auto;padding:8px;cursor:pointer}
-@media(max-width:960px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--deep);padding:12px 20px 20px;border-bottom:1px solid var(--line)}.links.open{display:flex}.burger{display:block}nav.top .btn.pri{display:none}}
+@media(max-width:1180px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--deep);padding:12px 20px 20px;border-bottom:1px solid var(--line)}.links.open{display:flex}.burger{display:block}nav.top .btn.pri{display:none}}
 
 /* hero */
 .hero{padding:72px 0 64px;overflow:hidden}
@@ -189,7 +189,7 @@ footer b{color:var(--ice)}
 <nav class="top"><div class="wrap">
   <a class="logo" href="#top" aria-label="Exam DivyaDrishti home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B705"/><stop offset="1" stop-color="#F26B1D"/></linearGradient><radialGradient id="wir" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#2F6FED"/><stop offset="1" stop-color="#1B2E6B"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="#0F1E4A"/><path d="M8 16h48M8 48h48M16 8v48M48 8v48" stroke="#1B2E6B" stroke-width=".8"/><path d="M3 32h5M56 32h5M32 4v7M32 53v7" stroke="#F2B705" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><circle cx="3" cy="32" r="1.8" fill="#F2B705"/><circle cx="61" cy="32" r="1.8" fill="#F2B705"/><circle cx="32" cy="60" r="1.8" fill="#0E9F8E"/><path d="M8 32C15.5 20.5 23.5 15 32 15s16.5 5.5 24 17c-7.5 11.5-15.5 17-24 17S15.5 43.5 8 32z" fill="none" stroke="url(#wg)" stroke-width="3.2" stroke-linejoin="round"/><circle cx="32" cy="32" r="11" fill="url(#wir)" stroke="#F2B705" stroke-width="1.8"/><path d="M38.28 23.96L32.00 26.80M42.10 33.42L36.50 29.40M35.82 41.46L36.50 34.60M25.72 40.04L32.00 37.20M21.90 30.58L27.50 34.60M28.18 22.54L27.50 29.40" stroke="#F2B705" stroke-width="1.1" stroke-linecap="round" opacity=".9"/><path d="M32.00 26.80L36.50 29.40L36.50 34.60L32.00 37.20L27.50 34.60L27.50 29.40Z" fill="#0A1536" stroke="#F2B705" stroke-width="1.1"/><circle cx="32" cy="32" r="2.4" fill="#fff"/><circle cx="34.6" cy="29.6" r="1.1" fill="#fff" opacity=".85"/><path d="M13 32h38" stroke="#5FD9B6" stroke-width="1" opacity=".55"/><circle cx="32" cy="7.5" r="3.4" fill="#F26B1D"/><circle cx="32" cy="7.5" r="1.3" fill="#fff"/></svg><span>Exam <b style="color:#F2B705">DivyaDrishti</b><small>by Yash Infotech</small></span></a>
   <button class="burger" aria-label="Menu" aria-expanded="false" id="burger"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="links" id="links"><a href="#who">Who it's for</a><a href="#journey">Exam journey</a><a href="#features">Features</a><a href="#bank">Question bank</a><a href="#tour">Tour</a><a href="#deploy">Deploy</a><a href="#contact">Contact</a></div>
+  <div class="links" id="links"><a href="#who">Who it's for</a><a href="#journey">Exam journey</a><a href="#features">Features</a><a href="#bank">Question bank</a><a href="#film">Film</a><a href="#tour">Tour</a><a href="#deploy">Deploy</a><a href="#contact">Contact</a></div>
   <a class="btn pri" data-app href="#deploy">Open Exam DivyaDrishti</a>
 </div></nav>
 
@@ -198,7 +198,7 @@ footer b{color:var(--ice)}
     <span class="eyebrow">AI proctoring · one network for every college</span>
     <h1 style="margin-top:18px">Every exam.<br>Every college.<br><em>Watched over.</em></h1>
     <p class="lead">Exam DivyaDrishti runs secure online exams from timetable to certificate: live camera AI, a tab-switch guard, room scans and 2FA. It also gives every student a different random paper from a question bank tagged with Bloom's levels and CO-PO mapping.</p>
-    <div class="cta"><a class="btn pri" data-app href="#deploy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Open Exam DivyaDrishti</a><a class="btn" href="#tour"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch the 4-minute demo</a></div>
+    <div class="cta"><a class="btn pri" data-app href="#deploy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Open Exam DivyaDrishti</a><a class="btn" href="#film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch the 75-second film</a></div>
     <div class="stats" aria-label="Exam DivyaDrishti in numbers">
       <div class="stat"><b data-count="7">0</b><span>question types incl. code</span></div>
       <div class="stat"><b data-count="6">0</b><span>Bloom's levels tracked</span></div>
@@ -256,11 +256,16 @@ footer b{color:var(--ice)}
   </div>
 </div></section>
 
+<section id="film" style="padding-top:40px"><div class="wrap">
+  <div class="sec-h reveal"><span class="eyebrow">Watch the film</span><h2>Exam DivyaDrishti in 75 seconds.</h2></div>
+  <div class="reveal"><video controls playsinline preload="metadata" poster="img/intro-poster.jpg" src="media/exam-divyadrishti-intro.mp4" style="width:100%;border-radius:22px;display:block;box-shadow:0 40px 90px -40px rgba(15,30,74,.6)"></video></div>
+</div></section>
+
 <section id="tour"><div class="wrap">
   <div class="sec-h reveal"><span class="eyebrow">Take the tour</span><h2>The real app, not a mock-up.</h2></div>
   <div class="gtabs" id="gtabs" role="tablist"></div>
   <div class="gview" id="gview"></div>
-  <div class="reveal" style="margin-top:56px"><span class="eyebrow">Demo film</span><h3 style="font-size:30px;margin:14px 0 16px">Exam DivyaDrishti in four minutes, with voice and subtitles</h3><video controls preload="metadata" poster="img/monitor.jpg" src="media/proctorx-demo.mp4"></video></div>
+  
 </div></section>
 
 <section id="security" style="padding-top:40px"><div class="wrap">
