@@ -1,28 +1,20 @@
-# One-click deploy on Render: https://render.com/deploy?repo=https://github.com/YashInfoTech13/AI-Proctoring-
-# A persistent disk keeps the database and secret key (needs a paid instance type).
+# FREE public demo on Render — one click: https://render.com/deploy?repo=https://github.com/YashInfoTech13/AI-Proctoring-
+# Free web services sleep after 15 minutes without visitors (about a minute to wake) and keep no data between restarts.
+# That suits a demo: DEMO_MODE recreates the sample colleges and accounts on every start.
+# For real exams use deploy/render.production.yaml (paid, persistent disk) or your own server (deploy/server-setup.sh).
 services:
   - type: web
-    name: proctorx
+    name: proctorx-demo
     runtime: docker
-    dockerfilePath: ./Dockerfile.allinone
-    plan: starter
+    dockerfilePath: ./Dockerfile.demo
+    plan: free
     healthCheckPath: /healthz
-    disk:
-      name: proctorx-data
-      mountPath: /data
-      sizeGB: 2
     envVars:
-      - key: APP_SECRET
-        generateValue: true
+      - key: DEMO_MODE
+        value: "1"
       - key: TRUST_PROXY
         value: "1"
       - key: COOKIE_SECURE
         value: "1"
       - key: ORG_NAME
         value: ProctorX
-      - key: SUPER_ADMIN_USERNAME
-        value: owner
-      - key: SUPER_ADMIN_PASSWORD
-        sync: false
-      - key: DEMO_MODE
-        value: "0"

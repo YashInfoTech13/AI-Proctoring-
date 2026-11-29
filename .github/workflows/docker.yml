@@ -12,6 +12,7 @@ jobs:
           - { file: Dockerfile, name: proctorx }
           - { file: Dockerfile.runner, name: proctorx-runner }
           - { file: Dockerfile.allinone, name: proctorx-allinone }
+          - { file: Dockerfile.demo, name: proctorx-demo }
     steps:
       - uses: actions/checkout@v4
       - uses: docker/login-action@v3

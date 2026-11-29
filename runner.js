@@ -22,6 +22,8 @@ const has = cmd => { try { return spawnSync(cmd[0], cmd.slice(1), { timeout: 800
 const PRLIMIT = has(['prlimit', '--version']);
 /* RLIMIT_NPROC counts every thread of the OS user, so it must leave room for the server's own threads when the runner is embedded */
 const NPROC = Math.max(32, +process.env.RUNNER_NPROC || 256);
+const DENY_NET = process.env.RUNNER_DENY_NET === '1';
+const NET_RE = /\b(socket|urllib|http\.client|httpx|requests|aiohttp|ftplib|smtplib|telnetlib|asyncio\.open_connection|subprocess|os\.system|ctypes|require\s*\(\s*['"](?:node:)?(?:net|http|https|dgram|dns|tls|child_process|http2)['"]|fetch\s*\(|WebSocket|sys\/socket\.h|netdb\.h|arpa\/inet\.h|java\.net|ProcessBuilder|Runtime\.getRuntime|popen|system\s*\(|execv|fork\s*\()/;
 const NET_ISOLATION = (() => { try { return spawnSync('unshare', ['-rn', 'true'], { timeout: 3000 }).status === 0; } catch { return false; } })();
 const AVAILABLE = Object.fromEntries(Object.entries(LANGS).filter(([, l]) => has(l.check)).map(([k, l]) => [k, l.label]));
 const TMP = process.env.RUNNER_TMP || path.join(os.tmpdir(), 'pxrun');
@@ -66,6 +68,8 @@ async function slot(fn) { if (active >= MAX_PAR) await new Promise(r => waiting.
 async function run({ lang, code, tests = [], timeLimit = 2 }) {
   const L = LANGS[lang]; if (!L || !AVAILABLE[lang]) return { compile: { ok: false, error: `Language not available on this server: ${lang}` }, results: [], passed: 0, total: tests.length };
   code = String(code || ''); if (code.length > 50000) return { compile: { ok: false, error: 'Program is too long (50 KB limit).' }, results: [], passed: 0, total: tests.length };
+  /* hosts that cannot isolate the network (e.g. free demo platforms) can refuse programs that reach for it */
+  if (DENY_NET && !NET_ISOLATION && NET_RE.test(code)) return { compile: { ok: false, error: 'Network access is not allowed in programs on this server.' }, results: [], passed: 0, total: tests.length };
   return slot(async () => {
     const dir = fs.mkdtempSync(path.join(TMP, 'r-'));
     try {

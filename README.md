@@ -5,12 +5,15 @@
 
 **Website & live tour:** https://yashinfotech13.github.io/AI-Proctoring-/ · **Powered by [Yash Infotech Pvt. Ltd.](https://yashinfotech13.github.io/Dashboard/)**, Pune · WhatsApp 90223 58855
 
-| Deploy option | How |
-|---|---|
-| Your own server (recommended) | `cp .env.example .env` → fill it in → `docker compose up -d` (HTTPS by Caddy, code runner in its own sandbox) |
-| One-click cloud | [Deploy to Render](https://render.com/deploy?repo=https://github.com/YashInfoTech13/AI-Proctoring-) using `render.yaml` (single container, persistent disk) |
-| Ready-made images | `ghcr.io/yashinfotech13/proctorx`, `proctorx-runner`, `proctorx-allinone` (built on every push) |
-| Try locally | `npm run demo` → http://localhost:8080 |
+| Deploy option | Cost | How |
+|---|---|---|
+| **Free public demo** | ₹0 | [Deploy to Render](https://render.com/deploy?repo=https://github.com/YashInfoTech13/AI-Proctoring-) — uses `render.yaml` (free plan, demo data, resets itself) |
+| **Your own server** (recommended for real exams) | ₹0 on Oracle Cloud Always Free, or any paid VPS | `curl -fsSL https://raw.githubusercontent.com/YashInfoTech13/AI-Proctoring-/main/deploy/server-setup.sh \| sudo bash` |
+| Managed cloud, persistent | paid | Render with `deploy/render.production.yaml` (persistent disk) |
+| Ready-made images | — | `ghcr.io/yashinfotech13/proctorx`, `proctorx-runner`, `proctorx-allinone`, `proctorx-demo` |
+| Try locally | — | `npm run demo` → http://localhost:8080 |
+
+See **[Hosting guide](#hosting-free-now-upgrade-later)** below.
 
 ---
 
@@ -51,6 +54,31 @@ Try these:
 > Never run demo mode on a real server.
 
 ---
+
+## Hosting: free now, upgrade later
+
+### A. Free public demo on Render (5 minutes, no server to manage)
+1. Sign in at [render.com](https://render.com) with GitHub.
+2. Open **https://render.com/deploy?repo=https://github.com/YashInfoTech13/AI-Proctoring-** → **Apply**.
+3. You get `https://proctorx-demo.onrender.com` (or similar). Sign in as `owner / Owner@12345` (no college code) or `SIT · admin / Admin@12345`.
+
+Limits of the free plan: 512 MB RAM and a small CPU share. It sleeps after 15 minutes without visitors and takes about a minute to wake. Nothing is saved between restarts, so the demo resets itself; that is fine for showing it, but not for real exams. Programming questions support Python, C, C++ and JavaScript here, and programs that try to use the network are refused.
+
+### B. Your own secure server, free on Oracle Cloud (real exams)
+1. Create an Oracle Cloud account (needs a card for verification; Always Free resources are not charged). Pick a home region close to your students (Mumbai or Hyderabad).
+2. **Compute → Instances → Create**: image *Canonical Ubuntu 24.04*, shape *VM.Standard.A1.Flex* (Ampere ARM) with 2 OCPU / 12 GB, which is within the current Always Free limit. Add your SSH key.
+3. **Networking → your VCN → Security list → Add ingress rules**: TCP 80 and 443 (and UDP 443) from `0.0.0.0/0`.
+4. SSH in and run:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/YashInfoTech13/AI-Proctoring-/main/deploy/server-setup.sh | sudo bash
+   ```
+   It installs Docker, opens the firewall, generates strong secrets, and starts HTTPS + the exam server + the sandboxed code runner. It prints your address (e.g. `https://129-154-1-2.sslip.io`) and the platform administrator password. It also sets a daily database backup.
+5. Later, with your own domain: point an A record at the server and run `sudo DOMAIN=exams.yourcollege.edu bash /opt/proctorx/deploy/server-setup.sh` after setting `DOMAIN=` in `/opt/proctorx/.env`.
+
+**Upgrading later** — nothing changes in the app:
+- *Bigger server:* resize the Oracle VM, or move to a paid VPS (Oracle pay-as-you-go, AWS Lightsail, DigitalOcean, Hetzner, an on-premise college server). Run the same script there, copy `/opt/proctorx/.env` and the latest backup across, and point the domain at the new IP.
+- *Updates:* `sudo bash /opt/proctorx/deploy/server-setup.sh` pulls the newest version and keeps data and secrets.
+- *Backups:* `/opt/proctorx/backups` (14 days). Also keep a copy of `/opt/proctorx/.env` safe — `APP_SECRET` is needed to read the data.
 
 ## Deploy to production
 
