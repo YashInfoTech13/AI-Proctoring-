@@ -24,7 +24,7 @@ function askHidden(q) {
   });
 }
 function decrypt(buf, pw) {
-  if (buf.length < 70 || buf.toString('latin1', 0, 6) !== 'PXPKG1') die('This is not a ProctorX package.');
+  if (buf.length < 70 || buf.toString('latin1', 0, 6) !== 'PXPKG1') die('This is not an Exam DivyaDrishti package.');
   const logN = buf[6]; if (logN < 14 || logN > 20) die('Damaged package header.');
   const header = buf.subarray(0, 7 + 16 + 12), salt = buf.subarray(7, 23), iv = buf.subarray(23, 35), tag = buf.subarray(35, 51), body = buf.subarray(51);
   const key = crypto.scryptSync(pw, salt, 32, { N: 2 ** logN, r: 8, p: 1, maxmem: 512 * 1024 * 1024 });
@@ -46,7 +46,7 @@ function unzip(buf) {
   if (+process.versions.node.split('.')[0] < 22) die('Node.js 22.5 or newer is required.');
   if (!fs.existsSync(PKG)) die('Package not found: ' + PKG);
   const buf = fs.readFileSync(PKG);
-  console.log('\x1b[1mProctorX installer\x1b[0m — Yash Infotech Pvt. Ltd.\nThis software is protected. Enter the install password given to you by Yash Infotech.');
+  console.log('\x1b[1mExam DivyaDrishti installer\x1b[0m — Yash Infotech Pvt. Ltd.\nThis software is protected. Enter the install password given to you by Yash Infotech.');
   let zip = null;
   for (let tries = 1; tries <= 3 && !zip; tries++) {
     const pw = process.env.PX_PASSWORD && tries === 1 ? process.env.PX_PASSWORD : await askHidden('Install password: ');
@@ -56,7 +56,7 @@ function unzip(buf) {
   if (!zip) die('Too many wrong passwords. Nothing was installed.', 2);
   const files = unzip(zip); const man = JSON.parse((files.get('MANIFEST.json') || '{}').toString());
   for (const [name, data] of files) if (name !== 'MANIFEST.json' && man.sha256[name] !== crypto.createHash('sha256').update(data).digest('hex')) die('Integrity check failed for ' + name + '. Nothing was installed.');
-  console.log(`\x1b[32m✔ Password accepted.\x1b[0m ProctorX ${man.version} (${man.files} files, integrity verified).`);
+  console.log(`\x1b[32m✔ Password accepted.\x1b[0m Exam DivyaDrishti ${man.version} (${man.files} files, integrity verified).`);
   if (CHECK) return;
   if (fs.existsSync(path.join(OUT, 'server.js')) && !YES) { process.stdout.write(`Update the existing installation in ${OUT}? Your data and .env are kept. [y/N] `); const a = await new Promise(r => process.stdin.once('data', d => r(String(d).trim()))); if (!/^y/i.test(a)) die('Cancelled.', 0); }
   for (const [name, data] of files) {

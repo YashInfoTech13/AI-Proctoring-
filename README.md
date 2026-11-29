@@ -1,15 +1,15 @@
-# ProctorX — AI exam proctoring for every college
+# Exam DivyaDrishti — AI exam proctoring for every college
 
 **Live demo:** https://proctorx-demo.onrender.com (first visit after a quiet spell takes about a minute to wake) · **Website & tour:** https://yashinfotech13.github.io/AI-Proctoring-/ · **Powered by [Yash Infotech Pvt. Ltd.](https://yashinfotech13.github.io/Dashboard/)**, Pune · WhatsApp 90223 58855
 
-ProctorX is proprietary software. This repository holds the public website and an **encrypted** release.
+Exam DivyaDrishti is proprietary software. This repository holds the public website and an **encrypted** release.
 The source code is not published, and **nothing can be unpacked or installed without the install password** issued by Yash Infotech.
 To get a licence and an install password for your college, contact us on WhatsApp at 90223 58855.
 
 ## What's here
 | Path | What it is |
 |---|---|
-| `dist/proctorx.pxpkg` | ProctorX, encrypted (AES-256-GCM, key from the password via scrypt) |
+| `dist/proctorx.pxpkg` | Exam DivyaDrishti, encrypted (AES-256-GCM, key from the password via scrypt) |
 | `dist/SHA256SUMS` | checksum of the package |
 | `install.js` | installer: asks for the password, verifies the package's integrity, then unpacks |
 | `deploy/server-setup.sh` | one-command install on your own Ubuntu server; asks for the password before installing anything |
