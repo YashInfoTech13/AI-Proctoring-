@@ -227,7 +227,7 @@ ok(qm[fillQ.id] === 0, 'fill in the blank: a wrong word earns zero');
 ok(det.match[shortQ.id] >= 80 && qm[shortQ.id] === 4, `written answer: ${det.match[shortQ.id]}% match with the model answer (≥ 80%) earns full marks`);
 ok(det.codeRes[pyQ.id].passed === det.codeRes[pyQ.id].total && qm[pyQ.id] === 6, `Python program passes all ${det.codeRes[pyQ.id].total} tests including hidden → full marks`);
 const cr = det.codeRes[cQ.id];
-ok(cr.passed === 3 && cr.total === 4 && qm[cQ.id] === 5.5, `C program that gets n > 15 wrong (hidden test 20!) → ${cr.passed}/${cr.total} tests (75%, just below the 80% bar) → proportional 5.5 of 6 marks`);
+ok(cr.passed === 3 && cr.total === 4 && qm[cQ.id] === 5.5, `C program that gets n > 15 wrong (hidden test 20!) → ${cr.passed}/${cr.total} tests (75%, just below the 80% bar) → proportional 5.5 of 6 marks${cr.passed === 3 ? '' : ' ' + JSON.stringify(cr).slice(0, 700)}`);
 const sres = (await s10.req('GET', '/api/data')).j.attempts.find(x => x.id === mid);
 ok(sres.pending !== true && sres.score === det.score, `student now sees the final score (${sres.score}/${sres.max})`);
 

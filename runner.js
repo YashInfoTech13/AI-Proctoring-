@@ -20,17 +20,19 @@ const LANGS = {
 };
 const has = cmd => { try { return spawnSync(cmd[0], cmd.slice(1), { timeout: 8000, env: cleanEnv() }).status === 0; } catch { return false; } };
 const PRLIMIT = has(['prlimit', '--version']);
+/* RLIMIT_NPROC counts every thread of the OS user, so it must leave room for the server's own threads when the runner is embedded */
+const NPROC = Math.max(32, +process.env.RUNNER_NPROC || 256);
 const NET_ISOLATION = (() => { try { return spawnSync('unshare', ['-rn', 'true'], { timeout: 3000 }).status === 0; } catch { return false; } })();
 const AVAILABLE = Object.fromEntries(Object.entries(LANGS).filter(([, l]) => has(l.check)).map(([k, l]) => [k, l.label]));
 const TMP = process.env.RUNNER_TMP || path.join(os.tmpdir(), 'pxrun');
 fs.mkdirSync(TMP, { recursive: true, mode: 0o700 });
 const MAX_OUT = 64 * 1024, MAX_PAR = Math.max(1, Math.min(4, os.cpus().length));
 
-function cleanEnv() { return { PATH: '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', LANG: 'C.UTF-8', HOME: '/tmp', JAVA_TOOL_OPTIONS: '' }; }
+function cleanEnv() { return { PATH: '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', LANG: 'C.UTF-8', HOME: '/tmp' }; }
 function wrap(cmd, memMB, cpuSec) {
   let c = cmd;
   if (NET_ISOLATION) c = ['unshare', '-rn', '--', ...c];
-  if (PRLIMIT) c = ['prlimit', `--cpu=${cpuSec}`, '--nproc=64', '--fsize=2097152', '--nofile=64', '--core=0', ...(memMB ? [`--as=${memMB * 1024 * 1024}`] : []), '--', ...c];
+  if (PRLIMIT) c = ['prlimit', `--cpu=${cpuSec}`, `--nproc=${NPROC}`, '--fsize=2097152', '--nofile=64', '--core=0', ...(memMB ? [`--as=${memMB * 1024 * 1024}`] : []), '--', ...c];
   return c;
 }
 function exec(cmd, { cwd, input = '', timeoutMs = 3000, memMB = 256 }) {
