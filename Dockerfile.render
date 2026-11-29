@@ -1,0 +1,22 @@
+# Free public demo on Render, built from the ENCRYPTED package.
+# Render passes the service's environment variables to the build as build args: set PX_PASSWORD
+# (the install password) when you deploy. Without it the build stops and nothing is unpacked.
+FROM node:22-alpine AS unpack
+ARG PX_PASSWORD
+WORKDIR /pkg
+COPY install.js ./
+COPY dist/ ./dist/
+RUN test -n "$PX_PASSWORD" || { echo "Set PX_PASSWORD (the ProctorX install password) in the Render environment."; exit 1; } \
+ && PX_PASSWORD="$PX_PASSWORD" node install.js --package dist/proctorx.pxpkg --out /src --yes > /dev/null
+
+# The final image holds only the app — never the password or the encrypted package.
+FROM node:22-alpine
+RUN apk add --no-cache python3 gcc g++ musl-dev util-linux && mkdir -p /data /tmp/pxrun && chown node:node /data /tmp/pxrun
+ENV NODE_ENV=production PORT=8080 DATA_DIR=/data RUNNER_TMP=/tmp/pxrun DEMO_MODE=1 RUNNER_DENY_NET=1
+WORKDIR /app
+COPY --from=unpack /src/server.js /src/runner.js /src/package.json ./
+COPY --from=unpack /src/lib ./lib
+COPY --from=unpack /src/public ./public
+USER node
+EXPOSE 8080
+CMD ["node", "--no-warnings", "--max-old-space-size=320", "server.js"]
