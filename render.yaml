@@ -1,16 +1,26 @@
-# FREE public demo on Render — https://render.com/deploy?repo=https://github.com/YashInfoTech13/AI-Proctoring-
-# You will be asked for PX_PASSWORD (the install password); the build fails without it.
-# Free services sleep after 15 minutes idle (about a minute to wake) and keep no data, so the demo resets itself.
+# FREE public demo: Render (runs the app) + Neon (keeps the data).
+# Deploy: https://render.com/deploy?repo=https://github.com/YashInfoTech13/AI-Proctoring-
+# You will be asked for:
+#   PX_PASSWORD   the ProctorX install password (the build stops without it)
+#   DATABASE_URL  your Neon connection string (neon.tech → project → Connect), e.g.
+#                 postgresql://neondb_owner:…@ep-xxx.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+# APP_SECRET is generated once by Render and must never change (it unlocks the saved data).
+# Free Render services sleep after 15 idle minutes; on waking they restore everything from Neon.
 services:
   - type: web
     name: proctorx-demo
     runtime: docker
     dockerfilePath: ./Dockerfile.render
     plan: free
+    region: singapore
     healthCheckPath: /healthz
     envVars:
       - key: PX_PASSWORD
         sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_SECRET
+        generateValue: true
       - key: DEMO_MODE
         value: "1"
       - key: TRUST_PROXY

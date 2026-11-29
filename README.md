@@ -25,6 +25,11 @@ sudo bash px-setup.sh            # asks for the install password first
 You get HTTPS, the exam server, a sandboxed code runner with no internet access, and daily backups.
 Add `DOMAIN=exams.yourcollege.edu` before `bash` to use your own domain.
 
-**Free public demo** — [Deploy to Render](https://render.com/deploy?repo=https://github.com/YashInfoTech13/AI-Proctoring-), enter the install password as `PX_PASSWORD`. It sleeps when idle and resets itself.
+**Free demo with saved data: Render + Neon (₹0)**
+1. [neon.tech](https://neon.tech): create a project in **AWS Asia Pacific (Singapore)**, then *Connect* → copy the connection string.
+2. [Deploy to Render](https://render.com/deploy?repo=https://github.com/YashInfoTech13/AI-Proctoring-): paste it as `DATABASE_URL`, and the install password as `PX_PASSWORD`.
+3. Open the `onrender.com` address and sign in as `owner / Owner@12345` (no college code).
+
+Every change is copied to Neon within a second. When the free Render service wakes from sleep, it restores everything from Neon.
 
 **Any machine with Node.js 22.5+:** `node install.js --out ./proctorx`, then follow `proctorx/README.md`.
