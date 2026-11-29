@@ -1,6 +1,6 @@
 # ProctorX — AI exam proctoring for every college
 
-**Website & tour:** https://yashinfotech13.github.io/AI-Proctoring-/ · **Powered by [Yash Infotech Pvt. Ltd.](https://yashinfotech13.github.io/Dashboard/)**, Pune · WhatsApp 90223 58855
+**Live demo:** https://proctorx-demo.onrender.com (first visit after a quiet spell takes about a minute to wake) · **Website & tour:** https://yashinfotech13.github.io/AI-Proctoring-/ · **Powered by [Yash Infotech Pvt. Ltd.](https://yashinfotech13.github.io/Dashboard/)**, Pune · WhatsApp 90223 58855
 
 ProctorX is proprietary software. This repository holds the public website and an **encrypted** release.
 The source code is not published, and **nothing can be unpacked or installed without the install password** issued by Yash Infotech.
