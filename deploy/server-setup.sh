@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ProctorX — protected one-command install on your own Ubuntu server (Oracle Cloud Always Free, any VPS, x86 or ARM).
+# Exam DivyaDrishti — protected one-command install on your own Ubuntu server (Oracle Cloud Always Free, any VPS, x86 or ARM).
 #
 #   curl -fsSL https://raw.githubusercontent.com/YashInfoTech13/AI-Proctoring-/main/deploy/server-setup.sh -o px-setup.sh
 #   sudo bash px-setup.sh                         # asks for the install password FIRST
@@ -15,7 +15,7 @@ say() { printf '\n\033[1;35m▸ %s\033[0m\n' "$*"; }
 [ "$(id -u)" = 0 ] || { echo "Run as root: sudo bash $0"; exit 1; }
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT; chmod 700 "$TMP"
 
-say "Downloading the encrypted ProctorX package"
+say "Downloading the encrypted Exam DivyaDrishti package"
 curl -fsSL "$RAW/dist/proctorx.pxpkg" -o "$TMP/proctorx.pxpkg"
 curl -fsSL "$RAW/dist/SHA256SUMS" -o "$TMP/SHA256SUMS"
 curl -fsSL "$RAW/install.js" -o "$TMP/install.js"
@@ -38,6 +38,18 @@ done
 [ "$OK" = 1 ] || { echo "Too many wrong passwords. Nothing was installed."; exit 2; }
 echo "Password accepted."
 
+say "Security updates and basic hardening"
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq && apt-get install -y -qq unattended-upgrades fail2ban >/dev/null || true
+dpkg-reconfigure -f noninteractive unattended-upgrades >/dev/null 2>&1 || true
+systemctl enable --now fail2ban >/dev/null 2>&1 || true
+if [ -f /etc/ssh/sshd_config ]; then   # sign-in with SSH keys only
+  sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication no/; s/^#\?PermitRootLogin .*/PermitRootLogin prohibit-password/' /etc/ssh/sshd_config
+  systemctl reload ssh 2>/dev/null || systemctl reload sshd 2>/dev/null || true
+fi
+# Oracle images can be short of memory during the first build: add 2 GB swap once
+if [ ! -f /swapfile ] && [ "$(awk '/MemTotal/{print $2}' /proc/meminfo)" -lt 16000000 ]; then fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile && echo '/swapfile none swap sw 0 0' >> /etc/fstab; fi
+
 say "Installing Docker"
 if ! command -v docker >/dev/null; then curl -fsSL https://get.docker.com | sh; fi
 systemctl enable --now docker
@@ -50,7 +62,7 @@ if command -v iptables >/dev/null; then
 fi
 if command -v ufw >/dev/null && ufw status | grep -q active; then ufw allow 80/tcp; ufw allow 443/tcp; ufw allow 443/udp; fi
 
-say "Unpacking ProctorX into $DIR (readable by root only)"
+say "Unpacking Exam DivyaDrishti into $DIR (readable by root only)"
 mkdir -p "$DIR"; chmod 750 "$DIR"
 PX_PASSWORD="$PXPW" "$NODE" "$TMP/install.js" --package "$TMP/proctorx.pxpkg" --out "$DIR" --yes >/dev/null
 unset PXPW
@@ -64,6 +76,9 @@ if [ ! -f .env ]; then
   cp .env.example .env
   sed -i "s|^DOMAIN=.*|DOMAIN=$D|; s|^APP_SECRET=.*|APP_SECRET=$(rand 48)|; s|^RUNNER_TOKEN=.*|RUNNER_TOKEN=$(rand 40)|; s|^SUPER_ADMIN_PASSWORD=.*|SUPER_ADMIN_PASSWORD=$SUPER_PW|; s|^DEMO_MODE=.*|DEMO_MODE=${DEMO:-0}|" .env
   chmod 600 .env; FIRST=1
+  # Optional: an off-site live copy of the database in Neon (paste the connection string; nothing is shown on screen)
+  if [ -z "${DATABASE_URL:-}" ] && [ -t 0 -o -e /dev/tty ]; then read -r -s -p "Neon connection string (Enter to skip): " DATABASE_URL < /dev/tty || true; echo; fi
+  if [ -n "${DATABASE_URL:-}" ]; then grep -v '^DATABASE_URL=' .env > .env.tmp; printf 'DATABASE_URL=%s\n' "$DATABASE_URL" >> .env.tmp; mv .env.tmp .env; chmod 600 .env; fi
 fi
 D="$(grep '^DOMAIN=' .env | cut -d= -f2)"
 
@@ -79,7 +94,7 @@ chmod 644 /etc/cron.d/proctorx-backup
 
 echo
 echo "────────────────────────────────────────────────────────────"
-echo " ProctorX is starting at:  https://$D"
+echo " Exam DivyaDrishti is starting at:  https://$D"
 if [ "${FIRST:-0}" = 1 ]; then
   if [ "${DEMO:-0}" = 1 ]; then echo " DEMO MODE: owner / Owner@12345 (no college code) · SIT · admin / Admin@12345"
   else echo " Platform administrator: owner / $SUPER_PW  (college code blank; also in $DIR/.env)"; fi
