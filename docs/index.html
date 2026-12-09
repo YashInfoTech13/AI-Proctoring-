@@ -183,17 +183,41 @@ footer b{color:var(--ice)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* Online / Offline switch */
+.modebar{display:inline-flex;gap:6px;padding:6px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin:0 0 34px;position:relative;z-index:2;flex-wrap:wrap}
+.modebar button{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 20px 8px 12px;border-radius:13px;border:0;background:transparent;color:var(--ice);cursor:pointer;text-align:left;font:inherit;transition:background .2s,color .2s}
+.modebar button svg{width:34px;height:34px;padding:7px;border-radius:10px;background:rgba(255,255,255,.08);flex:none}
+.modebar button b{display:block;font:700 17px var(--display,inherit)}.modebar button small{display:block;font-size:12.5px;color:var(--mut)}
+.modebar button.on{background:var(--amber);color:var(--ink)}.modebar button.on small{color:#3a3a2a}.modebar button.on svg{background:rgba(15,30,74,.12)}
+.modebar button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hp[hidden]{display:none!important}
+#panOffline{align-items:start}#panOffline h1{font-size:clamp(40px,5.4vw,74px)}
+.offart{position:relative;display:grid;place-items:center}
+.offart .sheet{width:min(100%,370px);height:auto;border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);transform:rotate(-2.2deg);border:6px solid #fff}
+.offart .chipf{position:absolute;padding:10px 14px;border-radius:12px;background:var(--deep);border:1px solid var(--line);font-size:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.offart .chipf b{color:var(--amber);font-size:20px;margin-right:6px}
+.offart .c1{left:0;top:12%}.offart .c2{right:0;top:42%}.offart .c3{left:6%;bottom:8%}
+.ofeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ofeat .f{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.ofeat .f b{display:block;font-size:17px;margin:8px 0 6px}.ofeat .f p{margin:0;color:var(--mut);font-size:14.5px}
+.ofeat .f svg{width:30px;height:30px;color:var(--amber)}
+.oflow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:28px 0}.oflow div{padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(242,183,5,.06)}.oflow i{font:700 13px var(--mono,monospace);color:var(--amber);font-style:normal}.oflow b{display:block;margin-top:6px}.oflow span{font-size:13.5px;color:var(--mut)}
+.oshots{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:22px}.oshots figure{margin:0}.oshots img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}.oshots figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
+@media(max-width:900px){.ofeat{grid-template-columns:1fr 1fr}.oflow{grid-template-columns:1fr 1fr}.oshots{grid-template-columns:1fr}.modebar{display:grid;grid-template-columns:1fr 1fr;width:100%}.modebar button{padding:8px 10px}.modebar button small{display:none}}
+@media(max-width:560px){.ofeat,.oflow{grid-template-columns:1fr}.offart .chipf{position:static;margin-top:8px}.offart{gap:4px}}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
   <a class="logo" href="#top" aria-label="Exam DivyaDrishti home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B705"/><stop offset="1" stop-color="#F26B1D"/></linearGradient><radialGradient id="wir" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#2F6FED"/><stop offset="1" stop-color="#1B2E6B"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="#0F1E4A"/><path d="M8 16h48M8 48h48M16 8v48M48 8v48" stroke="#1B2E6B" stroke-width=".8"/><path d="M3 32h5M56 32h5M32 4v7M32 53v7" stroke="#F2B705" stroke-width="1.6" stroke-linecap="round" opacity=".85"/><circle cx="3" cy="32" r="1.8" fill="#F2B705"/><circle cx="61" cy="32" r="1.8" fill="#F2B705"/><circle cx="32" cy="60" r="1.8" fill="#0E9F8E"/><path d="M8 32C15.5 20.5 23.5 15 32 15s16.5 5.5 24 17c-7.5 11.5-15.5 17-24 17S15.5 43.5 8 32z" fill="none" stroke="url(#wg)" stroke-width="3.2" stroke-linejoin="round"/><circle cx="32" cy="32" r="11" fill="url(#wir)" stroke="#F2B705" stroke-width="1.8"/><path d="M38.28 23.96L32.00 26.80M42.10 33.42L36.50 29.40M35.82 41.46L36.50 34.60M25.72 40.04L32.00 37.20M21.90 30.58L27.50 34.60M28.18 22.54L27.50 29.40" stroke="#F2B705" stroke-width="1.1" stroke-linecap="round" opacity=".9"/><path d="M32.00 26.80L36.50 29.40L36.50 34.60L32.00 37.20L27.50 34.60L27.50 29.40Z" fill="#0A1536" stroke="#F2B705" stroke-width="1.1"/><circle cx="32" cy="32" r="2.4" fill="#fff"/><circle cx="34.6" cy="29.6" r="1.1" fill="#fff" opacity=".85"/><path d="M13 32h38" stroke="#5FD9B6" stroke-width="1" opacity=".55"/><circle cx="32" cy="7.5" r="3.4" fill="#F26B1D"/><circle cx="32" cy="7.5" r="1.3" fill="#fff"/></svg><span>Exam <b style="color:#F2B705">DivyaDrishti</b><small>by Yash Infotech</small></span></a>
   <button class="burger" aria-label="Menu" aria-expanded="false" id="burger"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="links" id="links"><a href="#who">Who it's for</a><a href="#journey">Exam journey</a><a href="#features">Features</a><a href="#bank">Question bank</a><a href="#film">Demo video</a><a href="#tour">Tour</a><a href="#deploy">Deploy</a><a href="#contact">Contact</a></div>
-  <a class="btn pri" data-app href="#deploy">Open Exam DivyaDrishti</a>
+  <div class="links" id="links"><a href="#who">Who it's for</a><a href="#features">Features</a><a href="#bank">Question bank</a><a href="#offline">Paper checking</a><a href="#film">Demo video</a><a href="#deploy">Deploy</a><a href="#contact">Contact</a></div>
+  <a class="btn pri" data-app id="navApp" href="#deploy">Open Exam DivyaDrishti</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap grid">
+<header class="hero" id="top"><div class="wrap"><div class="modebar" role="tablist" aria-label="Choose a module">
+  <button role="tab" id="tabOn" aria-selected="true" aria-controls="panOnline" class="on" data-mode="online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 5h20v12H2zM8 21h8M12 17v4M9 11l2 2 4-4"/></svg><span><b>Online exams</b><small>AI-proctored, on any device</small></span></button>
+  <button role="tab" id="tabOff" aria-selected="false" aria-controls="panOffline" data-mode="offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 13l2 2 4-4"/></svg><span><b>Offline paper checking</b><small>Scanned answer sheets, marked</small></span></button>
+</div></div><div class="wrap grid hp" id="panOnline" role="tabpanel" aria-labelledby="tabOn">
   <div>
     <span class="eyebrow">AI proctoring · one network for every college</span>
     <h1 style="margin-top:18px">Every exam.<br>Every college.<br><em>Watched over.</em></h1>
@@ -202,7 +226,7 @@ footer b{color:var(--ice)}
     <div class="stats" aria-label="Exam DivyaDrishti in numbers">
       <div class="stat"><b data-count="7">0</b><span>question types incl. code</span></div>
       <div class="stat"><b data-count="6">0</b><span>Bloom's levels tracked</span></div>
-      <div class="stat"><b data-count="188">0</b><span>automated security tests</span></div>
+      <div class="stat"><b data-count="236">0</b><span>automated tests</span></div>
       <div class="stat"><b data-count="0" data-suffix=" deps">0</b><span>npm dependencies</span></div>
     </div>
   </div>
@@ -212,7 +236,38 @@ footer b{color:var(--ice)}
     <div id="rows"></div>
     <div class="legend"><span><i style="background:var(--green)"></i>Live</span><span><i style="background:var(--amber)"></i>Boarding (lobby)</span><span><i style="background:var(--grey)"></i>Closed</span><span><i style="background:var(--pink)"></i>Proctor alert</span><span><i style="background:var(--purple)"></i>Admin only</span></div>
   </div>
+</div><div class="wrap grid hp" id="panOffline" role="tabpanel" aria-labelledby="tabOff" hidden>
+  <div>
+    <span class="eyebrow">Mulyankan · offline answer-sheet evaluation</span>
+    <h1 style="margin-top:18px">Every answer sheet.<br>Checked <em>fairly.</em></h1>
+    <p class="lead">Upload scanned booklets in bulk, as PDFs or phone photos. Mulyankan reads the handwriting, matches each answer with your model answer and key points, marks it by your own rules, ticks every page, strikes blank pages, and hands you the marksheet. You review, adjust and approve.</p>
+    <div class="cta"><a class="btn pri" data-app-eval href="#offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Open paper checking</a><a class="btn" href="#offline">How it works</a></div>
+    <div class="stats" aria-label="Mulyankan in numbers">
+      <div class="stat"><b data-count="3">0</b><span>ways to mark: scale, bands, all-or-nothing</span></div>
+      <div class="stat"><b data-count="80">0</b><span>pages per booklet, any number of booklets</span></div>
+      <div class="stat"><b data-count="100" data-suffix="%">0</b><span>pages ticked or struck, none missed</span></div>
+      <div class="stat"><b data-count="256" data-suffix="-bit">0</b><span>encryption for every scan</span></div>
+    </div>
+  </div>
+  <div class="offart"><img class="sheet" src="img/eval-checked.jpg" alt="A checked answer booklet page: marks in circles in the margin, red ticks, a half tick and a cross" width="910" height="1287" loading="lazy">
+    <div class="chipf c1"><b>5/5</b>key points found in Q2</div><div class="chipf c2"><b>10.5/15</b>best 3 of 4 counted</div><div class="chipf c3"><b>✓</b>Seen · every page</div></div>
 </div></header>
+
+<section id="offline"><div class="wrap">
+  <div class="sec-h reveal"><span class="eyebrow">Offline paper checking · Mulyankan</span><h2>From a pile of answer booklets to a signed marksheet.</h2><p class="lead" style="max-width:780px">For written exams on paper: unit tests, prelims, internals, university exams. Same accounts and security as the online module, with its own link for every college.</p></div>
+  <div class="oflow reveal"><div><i>01</i><b>Paper &amp; rules</b><span>Questions, model answers, key points with alternatives and weights</span></div><div><i>02</i><b>Upload scans</b><span>PDFs or photos in bulk: one file per student, photos by roll no, or one batch PDF</span></div><div><i>03</i><b>Read &amp; match</b><span>Handwriting to text, answers mapped to question numbers, blank pages found</span></div><div><i>04</i><b>Review</b><span>Ticks and marks on the page; adjust any mark, approve and move to the next</span></div><div><i>05</i><b>Marksheet</b><span>Excel, PDF marksheet and checked copies of every booklet</span></div></div>
+  <div class="ofeat reveal">
+    <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>You set how strict</b><p>Choose how a match % becomes marks: a sliding scale, your own bands, or all-or-nothing. Round to ¼, ½ or whole marks. A live preview shows how the class average and pass count change before you save.</p></div>
+    <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><b>Key points, not just words</b><p>List the points a full answer must make, with alternative phrasings and weights. Spelling slips are forgiven, and very short answers lose marks fairly.</p></div>
+    <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v16H3zM3 9h18M9 4v16"/></svg><b>"Attempt any N"</b><p>Sections with choice count each student's best N answers automatically. A question answered twice is caught, and the better attempt counts.</p></div>
+    <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6zM8 8l8 10"/></svg><b>Blank pages struck through</b><p>Unused pages are detected and struck through, and every page carries the examiner's "seen" mark, as in university evaluation, so nothing can be added later.</p></div>
+    <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg><b>Secure by design</b><p>Scans are encrypted at rest and visible only to the college's examiners. Duplicate scans are flagged, downloads need permission, and every change is in the audit log.</p></div>
+    <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><b>Ready-to-sign outputs</b><p>A marksheet in Excel and PDF with averages and pass %, and a checked copy of each booklet with a marks table, the total in words and a verification code.</p></div>
+  </div>
+  <div class="oshots reveal"><figure><img src="img/eval-review.jpg" alt="Reviewing a booklet: the scanned page with marks in the margin, and each question's match, key points and marks" width="1280" height="800" loading="lazy"><figcaption>Review: the page with marks in the margin; each question's match, key points found and missing, and a +/− to adjust.</figcaption></figure>
+    <figure><img src="img/eval-rules.jpg" alt="Marking rules with a live preview of the class results" loading="lazy"><figcaption>Marking rules with a live preview of averages, passes and whose marks change.</figcaption></figure></div>
+  <div class="cta reveal" style="margin-top:22px"><a class="btn pri" data-app-eval href="#offline">Open paper checking</a><a class="btn" href="#contact">Book a demo</a></div>
+</div></section>
 
 <section id="who"><div class="wrap">
   <div class="sec-h reveal"><span class="eyebrow">Choose your seat</span><h2>One platform, five people, one source of truth.</h2><p>Press <span class="mono">1</span>–<span class="mono">5</span> or tap a role to see what it gets.</p></div>
@@ -312,6 +367,20 @@ $('#yr').textContent = new Date().getFullYear();
 const app = new URLSearchParams(location.search).get('app') || document.querySelector('meta[name=app-url]').content;
 if (app && /^https?:\/\//.test(app)) $$('[data-app]').forEach(a => { a.href = app; a.target = '_blank'; a.rel = 'noopener'; });
 
+const appBase = (app && /^https?:\/\//.test(app) ? app : 'https://proctorx-demo.onrender.com/').replace(/\/+$/, '');
+$$('[data-app-eval]').forEach(a => { a.href = appBase + '/evaluate'; a.target = '_blank'; a.rel = 'noopener'; });
+function setMode(m, push) {
+  const off = m === 'offline';
+  $('#panOnline').hidden = off; $('#panOffline').hidden = !off;
+  $('#tabOn').classList.toggle('on', !off); $('#tabOff').classList.toggle('on', off);
+  $('#tabOn').setAttribute('aria-selected', !off); $('#tabOff').setAttribute('aria-selected', off);
+  const nb = $('#navApp'); nb.textContent = off ? 'Open paper checking' : 'Open Exam DivyaDrishti'; nb.href = off ? appBase + '/evaluate' : appBase + '/'; nb.target = '_blank'; nb.rel = 'noopener';
+  try { localStorage.setItem('dd.mode', m); } catch { }
+  if (push) history.replaceState(null, '', off ? '#offline' : '#top');
+}
+$$('.modebar button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode, true)));
+$('.modebar').addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = $('.modebar button.on').dataset.mode === 'online' ? 'offline' : 'online'; setMode(n, true); $('[data-mode=' + n + ']').focus(); } });
+setMode(location.hash === '#offline' ? 'offline' : 'online', false);
 const burger = $('#burger'), links = $('#links');
 burger.onclick = () => { const o = links.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
 links.onclick = e => { if (e.target.tagName === 'A') links.classList.remove('open'); };

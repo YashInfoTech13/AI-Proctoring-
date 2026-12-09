@@ -33,3 +33,15 @@ Add `DOMAIN=exams.yourcollege.edu` before `bash` to use your own domain.
 Every change is copied to Neon within a second. When the free Render service wakes from sleep, it restores everything from Neon.
 
 **Any machine with Node.js 22.5+:** `node install.js --out ./proctorx`, then follow `proctorx/README.md`.
+
+## Mulyankan · offline paper checking (7.2)
+
+A second module for written exams on paper. Each college opens it at `/<college-code>/evaluate` (for example `/sit/evaluate`); the product website has an **Online exams / Offline paper checking** switch at the top.
+
+- Upload scanned answer booklets in bulk (PDF or JPG/PNG): one file per student, photos named by roll number, or one batch PDF split every N pages.
+- The reader transcribes handwriting and maps answers to question numbers; the examiner's rules turn the match with the model answer and key points into marks (sliding scale, bands or all-or-nothing, with a live preview).
+- "Attempt any N" sections, blank-page strike-through, a "seen" mark on every page, duplicate-scan detection, review and moderation, approval, publishing.
+- Outputs: marksheet (Excel and PDF) and checked copies of each booklet (PDF, or all as a ZIP).
+- Scans are encrypted at rest (AES-256-GCM) and deleted after the retention period.
+
+To read real handwriting, set `ANTHROPIC_API_KEY` on the server (optionally `EVAL_MODEL`). Without it, examiners type the answers and the engine still scores them; demo mode reads the bundled sample booklets.
