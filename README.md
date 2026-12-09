@@ -45,3 +45,14 @@ A second module for written exams on paper. Each college opens it at `/<college-
 - Scans are encrypted at rest (AES-256-GCM) and deleted after the retention period.
 
 To read real handwriting, set `ANTHROPIC_API_KEY` on the server (optionally `EVAL_MODEL`). Without it, examiners type the answers and the engine still scores them; demo mode reads the bundled sample booklets.
+
+### 7.3 · security and quality for paper checking
+
+- **Blind checking**: examiners see booklet codes (MLY-XXX-XXX) instead of roll numbers or names, and the cover's top part is hidden; only the admin can match codes.
+- **Sheet distribution**: booklets are shuffled and shared evenly; each examiner sees only their own. **Edit lock**: one examiner at a time per booklet.
+- **Double check and moderation**: a set share of booklets, plus every one near the pass mark, goes to a second examiner who can't see the first marks; a large gap sends it to the moderator.
+- **Tamper-proof ledger**: hash-chained record of every upload, change, approval and download, plus an integrity check that also re-verifies every stored page.
+- **Traceable downloads**: each PDF or Excel file is watermarked with who downloaded it, when, from where, and a reference recorded in the ledger.
+- **Copying detection** (unusual shared wording, not the model answer), duplicate scans and missing pages.
+- **Insights**: question difficulty and discrimination, CO attainment levels (NBA/NAAC), examiner monitoring (rushed approvals, lenient or strict marking).
+- **Re-evaluation** by a different examiner, kept blind, with a minimum-change rule; **public marksheet verification** by a 12-character code.
