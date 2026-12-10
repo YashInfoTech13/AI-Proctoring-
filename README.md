@@ -56,3 +56,11 @@ To read real handwriting, set `ANTHROPIC_API_KEY` on the server (optionally `EVA
 - **Copying detection** (unusual shared wording, not the model answer), duplicate scans and missing pages.
 - **Insights**: question difficulty and discrimination, CO attainment levels (NBA/NAAC), examiner monitoring (rushed approvals, lenient or strict marking).
 - **Re-evaluation** by a different examiner, kept blind, with a minimum-change rule; **public marksheet verification** by a 12-character code.
+
+### 7.4 · marking that agrees with hand checking
+
+- **Meaning, not keywords**: synonyms and the student's own wording, spelling slips, short forms (PK, FK, DB), negation ("cannot be null" vs "can be null"), opposites ("adding" vs "reducing redundancy") and subjects ("what is said about the primary key does not count for the foreign key"). Copying the question earns nothing.
+- **Measured against hand marking**: on 72 hand-marked DBMS answers (marks out of 5) the default rules differ from the examiner by about 0.3–0.4 marks on average, about 80% within half a mark; on 24 answers never used for tuning: 0.31 average, 79% within half a mark. `test/eval-benchmark.json`, `test/eval-holdout.json`.
+- **Train on your own marking**: tick "I checked every answer of this booklet by hand" (or just correct marks); *Marking rules → Train on your own marking* shows agreement before and after, plus an honest cross-checked figure on booklets it did not learn from, and applies the trained rules.
+- **Totals that always add up**: every total, best-of-N section, step rounding and percentage is re-checked before approval and before publishing; hand marks snap to the marking step.
+- **Pop-ups**: before approving a booklet that fails or is below the class average; *Submit my sheets* shows total, ready, pass, fail, below average, highest and lowest, with the list of names; a summary before publishing.
