@@ -64,3 +64,10 @@ To read real handwriting, set `ANTHROPIC_API_KEY` on the server (optionally `EVA
 - **Train on your own marking**: tick "I checked every answer of this booklet by hand" (or just correct marks); *Marking rules → Train on your own marking* shows agreement before and after, plus an honest cross-checked figure on booklets it did not learn from, and applies the trained rules.
 - **Totals that always add up**: every total, best-of-N section, step rounding and percentage is re-checked before approval and before publishing; hand marks snap to the marking step.
 - **Pop-ups**: before approving a booklet that fails or is below the class average; *Submit my sheets* shows total, ready, pass, fail, below average, highest and lowest, with the list of names; a summary before publishing.
+
+### 7.5 · Sahayak helper chat, consistency checks and clear error pop-ups
+
+- **Sahayak**, a helper chat in paper checking (button at the bottom right; over the scan while a booklet is open). It explains any mark (key points found or missing, match, rule, rounding), lists who fails, who is near the pass mark and who is below average, reports progress, suggests the next booklet, guides upload, key points, rules, training, blind checking, double check, re-evaluation and publishing, and drafts student feedback that can be used as the examiner's remark. Read-only: it never changes marks. With `ANTHROPIC_API_KEY` it also answers open questions (blind-safe); without it, the built-in answers work offline.
+- **Same answer, same mark**: very similar answers to one question that got noticeably different marks are found and shown before approving a booklet, in *Submit my sheets*, before publishing and in *Insights*.
+- **Near the pass mark**: students within 10% below the pass mark, with the marks they need, in the summaries, *Insights* and the chat.
+- **Pop-ups when something goes wrong**: no connection, device offline, session ended, server errors, marks that don't add up, files too large or damaged, booklets that failed to upload or could not be read, and any script error on the page (recorded in the audit log for the admins). A candidate's exam screen is never covered.
