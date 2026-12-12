@@ -67,7 +67,7 @@ To read real handwriting, set `ANTHROPIC_API_KEY` on the server (optionally `EVA
 
 ### Locked out of the owner portal?
 
-Set `SUPER_ADMIN_RESET_PASSWORD` (a new password: 10+ characters, upper and lower case, a digit and a symbol, not containing the username) in the server's environment and restart. The owner account's password is replaced and the account unlocked; add `SUPER_ADMIN_RESET_2FA=1` to enrol a new authenticator too. Remove the variables once you are signed in.
+Set `SUPER_ADMIN_RESET_PASSWORD` (a new password: 10+ characters, upper and lower case, a digit and a symbol, not containing the username) in the server's environment and restart. The owner account's password is replaced and the account unlocked; add `SUPER_ADMIN_RESET_2FA=1` to enrol a new authenticator too. Set `SUPER_ADMIN_USERNAME` with it to change the owner's sign-in name. Remove the reset variables once you are signed in.
 
 ### 7.5 · Sahayak helper chat, consistency checks and clear error pop-ups
 
